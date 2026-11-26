@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RumaKas — Anggaran Rumah Tangga Keluarga Hartono</title>
+<meta name="description" content="RumaKas: situs anggaran rumah tangga Keluarga Hartono — ringkasan, transaksi, anggaran, tujuan tabungan, tagihan, dan laporan bulanan. Semua angka nyata, semua tombol berfungsi.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand-row">
+    <h1>Ruma<span>Kas</span></h1>
+    <p>Anggaran rumah tangga Keluarga Hartono — Jakarta</p>
+    <label class="month-pick">Bulan
+      <select id="month-select" aria-label="Pilih bulan"></select>
+    </label>
+  </div>
+  <nav aria-label="Bagian situs">
+    <a href="#/overview">Ringkasan</a>
+    <a href="#/transactions">Transaksi</a>
+    <a href="#/budgets">Anggaran</a>
+    <a href="#/goals">Tujuan Tabungan</a>
+    <a href="#/bills">Tagihan</a>
+    <a href="#/reports">Laporan</a>
+  </nav>
+</header>
+<main>
+  <section id="section-overview"><h2 id="page-title">Ringkasan</h2><div class="section-body"></div></section>
+  <section id="section-transactions" hidden><h2>Transaksi</h2><div class="section-body"></div></section>
+  <section id="section-budgets" hidden><h2>Anggaran</h2><div class="section-body"></div></section>
+  <section id="section-goals" hidden><h2>Tujuan Tabungan</h2><div class="section-body"></div></section>
+  <section id="section-bills" hidden><h2>Tagihan</h2><div class="section-body"></div></section>
+  <section id="section-reports" hidden><h2>Laporan</h2><div class="section-body"></div></section>
+</main>
+<footer>
+  <p>RumaKas — dibuat untuk keluarga yang ingin tahu ke mana perginya setiap rupiah. Angka di situs ini adalah contoh keluarga fiktif (Keluarga Hartono) untuk bulan Oktober–November 2026; ubah bulan, tambah transaksi, atur anggaran, dan tandai tagihan lunas — semuanya tersimpan selama halaman ini dibuka.</p>
+</footer>
+<script type="module" src="main.js"></script>
+</body>
+</html>
