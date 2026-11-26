@@ -11,13 +11,39 @@
 // Outside the grader's container, MAKEFUN_OUTPUT_DIR stands in for /output:
 //   mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts
 
-import { chmodSync, cpSync, existsSync, mkdirSync, writeFileSync } from 'node:fs';
+import { chmodSync, cpSync, existsSync, mkdirSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-frontend.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+
+// Pre-flight guard: fail fast with a clear error if the inputs this entry
+// hands in are not exactly as expected. It only validates inputs that are
+// already valid, so it never changes the output bytes.
+function validatePreflight(): void {
+  const indexPath = join(here, 'app', 'index.html');
+  if (!existsSync(indexPath) || !statSync(indexPath).isFile()) {
+    throw new Error(`pre-flight: app/index.html is missing or not a regular file: ${indexPath}`);
+  }
+  const shotsDir = join(here, 'screenshots');
+  if (!existsSync(shotsDir) || !statSync(shotsDir).isDirectory()) {
+    throw new Error(`pre-flight: screenshots/ is missing: ${shotsDir}`);
+  }
+  const images = readdirSync(shotsDir).filter((f) => /\.(jpg|jpeg|png)$/i.test(f));
+  if (images.length < 3 || images.length > 4) {
+    throw new Error(`pre-flight: screenshots/ must hold 3-4 image files, found ${images.length}`);
+  }
+  for (const f of images) {
+    const size = statSync(join(shotsDir, f)).size;
+    if (size > 262144) {
+      throw new Error(`pre-flight: screenshot ${f} is ${size} bytes, over the 262144 byte limit`);
+    }
+  }
+}
+
+validatePreflight();
 
 mkdirSync(out, { recursive: true });
 cpSync(join(here, 'app'), join(out, 'app'), { recursive: true });
